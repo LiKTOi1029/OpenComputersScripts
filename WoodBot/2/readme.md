@@ -28,7 +28,7 @@ all sides and the boundary ring itself. All of the displayed wool blocks are pla
  * Keyboard
  * Tier 1 Hard Drive
  * Inventory Upgrade
- * Inventory Controller
+ * Inventory Controller Upgrade
 ## Additional Notes:
 No pull requests will be accepted regarding this script file. I only accept bug fixes. No major feature rewrites or additions.\
 \
