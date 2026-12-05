@@ -7,6 +7,8 @@ its use.
  * In slot 15 there should be the boundary blocks in question, the boundary blocks in the inventory and the overworld must not be named or NBT tagged.
  * In slot 14 there should be the sapling block. This can be a different kind of tree or the same, however it must be available to the robot and it must be a sapling. Additionally, a robot can only plant up to 64 saplings at a time.
  * The bot does not automatically check its inventory contents. Refilling must be manually done.
+ * The bot should have an axe of any kind equipped. Note, this has only been tested with VANILLA axes. Modded axes may bug.
+ * Any floppy disk operating system works so long as it supports standard open computers robot api
 ## World Setup:
 The robot must be placed on a charger and the charger itself must be on the ground while the robot must be on top of the 
 charger. Ensure that the robot is placed on the bottom left corner of the tree farm with preferably 1 block of air between 
