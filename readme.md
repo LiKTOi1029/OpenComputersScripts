@@ -16,7 +16,7 @@ stated in the `readme.md` file or with a lackluster `readme.md`. If the script y
 be stated in the `readme.md` that it is unfinished. It must be easily visible as seen underneath, in its own separate 
 paragraph.\
 \
-<font color="red">This project is unfinished</font>\
+<font color="#ff0000">This project is unfinished</font>\
 \
 Otherwise, it will be rejected. Don't expect people to finish your scripts 
 for you; that is a luxury, not a guarantee.
