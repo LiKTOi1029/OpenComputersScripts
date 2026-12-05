@@ -33,7 +33,10 @@ all sides and the boundary ring itself. All of the displayed wool blocks are pla
 No pull requests will be accepted regarding this script file. I only accept bug fixes. No major feature rewrites or additions.\
 \
 This was intentionally made small (and kind of dumb) to ensure the bot doesn't require majorly high requirements for ingame 
-computers. This way, it is affordable to make and easy to use.
+computers. This way, it is affordable to make and easy to use.\
+\
+This bot has been tested with birch trees. As a general rule of thumb, this robot is only capable of mining up a straight line 
+and straight back downwards. It absolutely cannot handle branches and tree size variations.
 ## Known Bugs
  * When an entity obstructs the robot, it may move incorrectly/not move per scripted.
 If you find anymore bugs, please do let me know in the issues (or pull request to fix it yourself).
