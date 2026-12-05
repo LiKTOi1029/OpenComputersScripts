@@ -1,11 +1,10 @@
 # Wood Bot (but the dumber version)
 This wood farming bot is extremely rudimentary and made primarily for chopping down large volumes of trees hassle-free. 
 This project is finished. There will be no further updates for the foreseeable future. Thus, here are the instructions for 
-its use.\
-\
+its use.
 ## Inventory Setup:
  * In slot 16 there should be the log that the bot will be mining. The bot can only mine a single type of wood at any given time.
- * In slot 15 there should be the boundary blocks in question, the boundary blocks in the inventory and the overworld must not be named or NBT tagged.
+ * In slot 15 there should be the boundary blocks in question, the boundary blocks in the inventory and the overworld must not be named or NBT tagged.
  * In slot 14 there should be the sapling block. This can be a different kind of tree or the same, however it must be available to the robot and it must be a sapling. Additionally, a robot can only plant up to 64 saplings at a time.
  * The bot does not automatically check its inventory contents. Refilling must be manually done.
 ## World Setup:
