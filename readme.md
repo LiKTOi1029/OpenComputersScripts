@@ -18,5 +18,6 @@ paragraph.\
 \
 $${\color{red}This \space project \space is \space unfinished}$$\
 \
-Otherwise, it will be rejected. Don't expect people to finish your scripts 
-for you; that is a luxury, not a guarantee.
+This is written in LaTeX `$${\color{red}This \space project \space is \space unfinished}$$\` as seen here. 
+Otherwise, it will be rejected. Don't expect people to finish your scripts for you; that is a luxury, not 
+a guarantee.
