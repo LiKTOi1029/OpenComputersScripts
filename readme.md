@@ -21,3 +21,10 @@ $${\color{red}This \space project \space is \space unfinished}$$\
 This is written in LaTeX `$${\color{red}This \space project \space is \space unfinished}$$\` as seen here. 
 Otherwise, it will be rejected. Don't expect people to finish your scripts for you; that is a luxury, not 
 a guarantee.
+### Pull Requests - Assets
+When adding pictures to the `assets/...` folder, please number them properly and name them after the project in question. 
+For example, `Woodbot/2/readme.md` assets are named `Woodbot_2_readme-1.png`, `Woodbot_2_readme-2.png`, and so on. The `/` 
+are replaced with a `_` and then a `-` is added as well as the number of the picture. Do not replace anyone else's pictures. 
+Additionally, it is highly recommended *not* to use links from the internet for pictures. This is because internet links 
+may expire/stop functioning. Because of this, I recommend adding the image files and then referencing them in your `readme.md` 
+instead. This way, tutorials and illustrations won't go out of date for as long as github exists.

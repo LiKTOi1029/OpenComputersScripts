@@ -14,11 +14,11 @@ charger. Ensure that the robot is placed on the bottom left corner of the tree f
 the robot charging station and the tree farm itself. The trees *must* be spaced 4 blocks in between one another and the 
 boundary blocks must be placed in a ring formation around the whole tree farm with two blocks of air between the trees on 
 all sides and the boundary ring itself. All of the displayed wool blocks are placeholder. Those may be any block.
-![Topdown View](assets/1.png)
-![Spacing View 1](assets/2.png)
-![Spacing View 2](assets/3.png)
-![Boundary Blocks 1](assets/5.png)
-![Boundary Blocks 2](assets/6.png)
+![Topdown View](assets/Woodbot_2_readme-1.png)
+![Spacing View 1](assets/Woodbot_2_readme-2.png)
+![Spacing View 2](assets/Woodbot_2_readme-3.png)
+![Boundary Blocks 1](assets/Woodbot_2_readme-5.png)
+![Boundary Blocks 2](assets/Woodbot_2_readme-6.png)
 ## Requirements:
  * Tier 2 Computer Case
  * Tier 1 Processor
