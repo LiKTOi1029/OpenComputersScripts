@@ -26,6 +26,13 @@ energy impact *that* bad.\
 I just checked to see how deeply the data table nests. Yes, it seems that this is an asymmetrical two dimensional table I am 
 working with here. There are only three items here.
 ```json
-{name: "minecraft:stone", harvestTool: "pickaxe", properties: {variant: stone}}
+{
+	name: "minecraft:stone",
+	harvestTool: "pickaxe",
+	properties:
+	{
+		variant: stone
+	}
+}
 ```
 This seems to be how the table is structured as a whole. I will write down more as I figure out more.\n
