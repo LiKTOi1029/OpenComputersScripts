@@ -1,0 +1,24 @@
+# Notes
+These are the mid-development notes I will leave for myself. I decided to make it public because someone else might find it 
+useful that it's here to begin with.\
+\
+Firstly, it seems like the Geolyzer (the key upgrade in this bot's utility) is capable of using the function 
+```Lua
+local Component = require("component")
+local Sides = require("sides")
+local Geolyzer = Component.geolyzer
+local ThisVariableHoldsBlockData = Geolyzer.analyze(Sides.front)
+```
+Which returns an assymetrical two dimensional table of key-value pairs of data regarding the block that was analyzed. The only 
+real concern here is the energy usage which may or may not impact the bot. In this sense, it is quite clear that a battery 
+upgrade is not necessarily needed, but if the bot is to check every single block in it's peripheral to see whether or not it is 
+an ore then may as well just have battery upgrades to be able to keep going like that for some time. I suppose here is where the 
+bot will have to figure out how to get back to its charger and to pathfind it too. I could make an instructions manual system of 
+sorts for when the bot needs to come back for a refill on energy. However, this would need to be highly garbage collected and 
+optimized for best battery performance. I mean, heck the very fact that I am analyzing blocks individually on its own is going to 
+tank the robot. If I don't analyze every block that the bot sees then the bot will miss ores. If I take the hit and analyze blocks 
+individually then the bot will run out of power very quickly.\
+\
+Then, I suppose I am alright with this tradeoff. I will sacrifice battery life for optimal ore mining. I hope it won't tank my 
+power generators. Though, I doubt it'll take that much in terms of energy usage. The developer couldn't possibly have made the 
+energy impact *that* bad.
