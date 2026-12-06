@@ -21,4 +21,11 @@ individually then the bot will run out of power very quickly.\
 \
 Then, I suppose I am alright with this tradeoff. I will sacrifice battery life for optimal ore mining. I hope it won't tank my 
 power generators. Though, I doubt it'll take that much in terms of energy usage. The developer couldn't possibly have made the 
-energy impact *that* bad.
+energy impact *that* bad.\
+\
+I just checked to see how deeply the data table nests. Yes, it seems that this is an asymmetrical two dimensional table I am 
+working with here. There are only three items here.
+```json
+{name: "minecraft:stone", harvestTool: "pickaxe", properties: {variant: stone}}
+```
+This seems to be how the table is structured as a whole. I will write down more as I figure out more.\n
