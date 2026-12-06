@@ -39,4 +39,18 @@ This seems to be how the table is structured as a whole. I will write down more 
 \
 I have been tinkering around with how much energy the aforementioned `component.geolyzer.analyzer(...)` function consumes. I 
 have decided that it is definitely not as bad as it could be. It coud have been far worse honestly. I estimate at least 3-4 
-branches without running out of energy. This is more than enough for all of my intents and purposes.
+branches without running out of energy. This is more than enough for all of my intents and purposes.\
+\
+I learnt that I can use the inventory controller to check individual slots.
+```lua
+local Component = require("component")
+local InventoryController = Component.inventory_controller
+local Item = InventoryController.getStackInInternalSlot(1)
+for i, v in pairs(Item) do
+  io.write(i, " : ", v, "\n")
+end
+```
+This means that I can then use this information to check when torches have run out. This way, when torches run out the robot 
+will come back to refill. If I make it so the charging station is the same as the refilling station, I'll be able to have a 
+single do-it-all coordinate as data. This in of itself will save a little bit of memory so that it can be used for other 
+things. Now I am starting to formulate something tangible to work with.
