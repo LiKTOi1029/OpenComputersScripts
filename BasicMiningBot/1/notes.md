@@ -35,4 +35,8 @@ working with here. There are only three items here.
 	}
 }
 ```
-This seems to be how the table is structured as a whole. I will write down more as I figure out more.\n
+This seems to be how the table is structured as a whole. I will write down more as I figure out more.\
+\
+I have been tinkering around with how much energy the aforementioned `component.geolyzer.analyzer(...)` function consumes. I 
+have decided that it is definitely not as bad as it could be. It coud have been far worse honestly. I estimate at least 3-4 
+branches without running out of energy. This is more than enough for all of my intents and purposes.
