@@ -1,6 +1,8 @@
 local Robot = require("robot")
 local Component = require("component")
-local Debug = Component.debug
+local Sides = require("sides")
+local InventoryController = Component.inventory_controller
+local Geolyzer = Component.geolyzer
 local Main = {}
 Main.Settings = {}
 Main.Settings.Type = "BRANCH"
@@ -44,9 +46,15 @@ end
 Main.Functionality = {}
 Main.Functionality["BRANCH"] = function()
   io.write("// Mining has begun!\n")
-  repeat
-	
-  until
+  local Data
+  local Condition = false
+  while not Condition do
+	local Data = {Geolyzer.analyze(Sides.front).name, Geolyzer.analyze(Sides.left).name, Geolyzer.analyze(Sides.right).name, Geolyzer.analyze(Sides.top).name}
+	for i, v in ipairs(Data) do
+	io.write(i, " : ", v, "\n")
+	end
+	Condition = true
+  end
   return true
 end
 Main.Commands = {}
@@ -148,7 +156,7 @@ Main.Commands.SettingsOptions["3"] = function()
 end
 Main.Commands["MINE"] = function(Command)
   io.write("~/MINE# You must be underground for the robot to\n")
-  io.write("~/MINE# work as intended. Are you underground?.\n")
+  io.write("~/MINE# work as intended. Are you underground?\n")
   io.write("~/MINE# (Y/n)\n")
   io.write("~/MINE# ")
   local Input
@@ -171,7 +179,7 @@ Main.Commands["SETTINGS"] = function()
 	local Input = io.read("*line"):upper()
 	if Input ~= "BACK" then
 	  Input = Main.Tablify.Normal(Input, " ")
-	  Main.Comands.
+	  Main.Commands.SettingsOptions[Input]()
 	else
 	  io.write("~/SETTINGS# Not a valid option!\n")
 	end
@@ -182,7 +190,7 @@ repeat
   local Input = io.read("*line"):upper()
   if Input ~= "EXIT" then
 	if Main.Commands[Input] then
-	  Main.Commands.SettingsOptions[Input]()
+	  Main.Commands[Input]()
 	else
 	  io.write("~# Command not found!\n")
 	  io.write("~# Please use 'help' for more information\n")
