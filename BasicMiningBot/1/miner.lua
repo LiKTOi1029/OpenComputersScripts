@@ -4,6 +4,12 @@ local Debug = Component.debug
 local Main = {}
 Main.Settings = {}
 Main.Settings.Type = "BRANCH"
+Main.Settings.TypeDetails = {}
+Main.Settings.TypeDetails["BRANCH"] = {}
+Main.Settings.TypeDetails["BRANCH"].BranchLength = 16
+Main.Settings.TypeDetails["BRANCH"].BranchCount = 8
+Main.Settings.TypeDetails["BRANCH"].BranchDimensions = {X = 1, Y = 2}
+Main.Settings.TypeDetails["BRANCH"].TorchPlacementDistance = 13
 Main.Settings.TargetOres = -- This table is primarily used for holding onto ores the robot will mine. Should be able to be changed via SETTINGS command
 {
   -- Intentionally left empty. Have not implemented input from file yet, it will have to be done manually every time the application closes and reopens.
@@ -37,35 +43,149 @@ Main.Tablify.Normal = function(Input, Delimiter)
 end
 Main.Functionality = {}
 Main.Functionality["BRANCH"] = function()
-  
+  io.write("// Mining has begun!\n")
+  repeat
+	
+  until
   return true
 end
 Main.Commands = {}
+Main.Commands.SettingsOptions = {}
+Main.Commands.SettingsOptions["1"] = function()
+  local function Init()
+	io.write("~/SETTINGS# Please type the full Minecraft block\n")
+	io.write("~/SETTINGS# ID of all the ores you wish to add.\n")
+	io.write("~/SETTINGS# To remove ores, use 'rem minecraft:ore'\n")
+	io.write("~/SETTINGS# To list ores, use 'list'\n")
+	io.write("~/SETTINGS# To add ores, use 'add minecraft:ore'\n")
+	io.write("~/SETTINGS# To clear all ores, use 'clear'\n")
+	io.write("~/SETTINGS# To go back, use 'back'\n")
+	io.write("~/SETTINGS# To see this text again, use 'help'\n")
+	io.write("~/SETTINGS# ")
+  end
+  Init()
+  repeat
+	local Input = io.read("*line"):lower() -- I did lowercase instead of uppercase here because item and block ids are all in lowercase and as block id comparisons will strictly be string comparisons it is important that the characters match exactly.
+	if Input ~= "back" then
+	  Input = Main.Tablify.Normal(Input, " ")
+	  if Input[1] == "add" then
+		if Main.Settings.TargetOres[Input[2]] then
+		  io.write("~/SETTINGS# The ore is already on the list\n")
+		else
+		  io.write("~/SETTINGS# The ore has been added\n")
+		  Main.Settings.TargetOres[Input[2]] = true
+		end
+	  elseif Input[1] == "rem" then
+		if Main.Settings.TargetOres[Input[2]] then
+		  io.write("~/SETTINGS# Ore removed\n")
+		  Main.Settings.TargetOres[Input[2]] = nil
+		else
+		  io.write("~/SETTINGS# Ore is not targetted, are you sure you\n")
+		  io.write("~/SETTINGS# spelt it correctly?\n")
+		end
+	  elseif Input[1] == "list" then
+		for Key, Value in pairs(Main.Settings.TargetOres) do
+		  io.write(Key, "\n")
+		end
+	  elseif Input[1] == "clear" then
+		Main.Settings.TargetOres = {}
+	  elseif Input[1] == "help" then
+	    Init()
+	  else
+		io.write("~/SETTINGS# Command not found!\n")
+	  end
+	end
+  until Input == "back"
+end
+Main.Commands.SettingsOptions["2"] = function()
+  local function Init()
+	io.write("~/SETTINGS# Please type the full Minecraft block\n")
+	io.write("~/SETTINGS# ID of all the ores you wish to add.\n")
+	io.write("~/SETTINGS# To remove ores, use 'rem minecraft:ore'\n")
+	io.write("~/SETTINGS# To list ores, use 'list'\n")
+	io.write("~/SETTINGS# To add ores, use 'add minecraft:ore'\n")
+	io.write("~/SETTINGS# To clear all ores, use 'clear'\n")
+	io.write("~/SETTINGS# To go back, use 'back'\n")
+	io.write("~/SETTINGS# To see this text again, use 'help'\n")
+	io.write("~/SETTINGS# ")
+  end
+  Init()
+  repeat
+	local Input = io.read("*line"):lower()
+	if Input ~= "back" then
+	  Input = Main.Tablify.Normal(Input, " ")
+	  if Input[1] == "add" then
+		if Main.Settings.ValidOres[Input[2]] then
+		  io.write("~/SETTINGS# The ore is already on the list\n")
+		else
+		  io.write("~/SETTINGS# The ore has been added\n")
+		  Main.Settings.TargetOres[Input[2]] = true
+		end
+	  elseif Input[1] == "rem" then
+		if Main.Settings.ValidOres[Input[2]] then
+		  io.write("~/SETTINGS# Ore removed\n")
+		  Main.Settings.ValidOres[Input[2]] = nil
+		else
+		  io.write("~/SETTINGS# Ore is not targetted, are you sure you\n")
+		  io.write("~/SETTINGS# spelt it correctly?\n")
+		end
+	  elseif Input[1] == "list" then
+		for Key, Value in pairs(Main.Settings.TargetOres) do
+		  io.write(Key, "\n")
+		end
+	  elseif Input[1] == "clear" then
+		Main.Settings.ValidOres = {}
+	  elseif Input[1] == "help" then
+	    Init()
+	  else
+		io.write("~/SETTINGS# Command not found!\n")
+	  end
+	end
+  until Input == "back"
+end
+Main.Commands.SettingsOptions["3"] = function()
+  io.write("~/SETTINGS# Not implemented!\n")
+end
 Main.Commands["MINE"] = function(Command)
-  io.write("+O You must be underground for the robot to\n")
-  io.write("+O work as intended. Are you underground?.\n")
-  io.write("+O (Y/n)\n")
-  io.write("~# ")
+  io.write("~/MINE# You must be underground for the robot to\n")
+  io.write("~/MINE# work as intended. Are you underground?.\n")
+  io.write("~/MINE# (Y/n)\n")
+  io.write("~/MINE# ")
   local Input
   repeat
 	Input = io.read("*line"):upper()
   until Input == "Y" or Input == "N"
   if Input == "N" then
-	io.write("+O Returning back to main menu\n")
+	io.write("~/MINE# Returning back to main menu\n")
 	return true
   end
   return Main.Functionality[Main.Settings.Type]()
+end
+Main.Commands["SETTINGS"] = function()
+  io.write("~/SETTINGS# (1) Target Ores\n")
+  io.write("~/SETTINGS# (2) Valid Ores\n")
+  io.write("~/SETTINGS# (3) Mining Method\n")
+  io.write("~/SETTINGS# (BACK) Return To Main Menu\n")
+  io.write("~/SETTINGS# ")
+  repeat
+	local Input = io.read("*line"):upper()
+	if Input ~= "BACK" then
+	  Input = Main.Tablify.Normal(Input, " ")
+	  Main.Comands.
+	else
+	  io.write("~/SETTINGS# Not a valid option!\n")
+	end
+  until Input == "BACK"
 end
 repeat
   io.write("~# ")
   local Input = io.read("*line"):upper()
   if Input ~= "EXIT" then
-	Input = Main.Tablify.Normal(Input, " ")
-	if Main.Commands[Input[1]] then
-	  Main.Commands[Input[1]](Input)
+	if Main.Commands[Input] then
+	  Main.Commands.SettingsOptions[Input]()
 	else
-	  io.write("<X Command not found!\n")
-	  io.write("<X Please use 'help' for more information\n")
+	  io.write("~# Command not found!\n")
+	  io.write("~# Please use 'help' for more information\n")
 	end
   end
 until Input == "EXIT"
