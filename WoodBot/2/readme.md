@@ -23,7 +23,7 @@ all sides and the boundary ring itself. All of the displayed wool blocks are pla
 ## Requirements:
  * Tier 2 Computer Case
  * Tier 1 Processor
- * Tier 1 RAM
+ * Tier 2 RAM
  * Tier 1 Screen
  * Keyboard
  * Tier 1 Hard Drive
