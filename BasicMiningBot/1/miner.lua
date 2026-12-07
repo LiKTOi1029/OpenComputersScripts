@@ -44,16 +44,30 @@ Main.Tablify.Normal = function(Input, Delimiter)
   return ResultingTable
 end
 Main.Functionality = {}
+Main.Functionality.SubFunctions = {}
+Main.Functionality.SubFunctions["Test"] = function()
+  -- This is primarily for testing purposes as of right now. However, this will probably be used in the near future anyways.
+end
 Main.Functionality["BRANCH"] = function()
   io.write("// Mining has begun!\n")
   local Data
   local Condition = false
+  local TorchCounter = 0
   while not Condition do
-	local Data = {Geolyzer.analyze(Sides.front).name, Geolyzer.analyze(Sides.left).name, Geolyzer.analyze(Sides.right).name, Geolyzer.analyze(Sides.top).name}
-	for i, v in ipairs(Data) do
-	io.write(i, " : ", v, "\n")
+	Robot.swing(Sides.front)
+	Robot.forward()
+	TorchCounter = TorchCounter + 1
+	-- Check for ores
+	Robot.swingDown()
+	Robot.down()
+	-- Check for Ores
+	Robot.up()
+	if TorchCounter == 13 then
+	  Robot.select(16)
+	  Robot.placeDown()
+	  TorchCounter = 0
 	end
-	Condition = true
+	-- Check to see if the inventory is full.
   end
   return true
 end
