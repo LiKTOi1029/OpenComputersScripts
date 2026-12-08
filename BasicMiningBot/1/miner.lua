@@ -53,21 +53,46 @@ Main.Functionality["BRANCH"] = function()
   local Data
   local Condition = false
   local TorchCounter = 0
-  while not Condition do
-	Robot.swing(Sides.front)
+  local function CheckForOres()
+	local AlreadyVisited = {}
+	local Checks = {Geolyzer.analyze(Sides.front), Geolyzer.analyze(Sides.up), Geolyzer.analyze(Sides.left), Geolyzer.analyze(Sides.right), Geolyzer.analyze(Sides.down)}
+	local FirstCheck = 1
+	
+	local function DFSEntryPoint(FirstCheck)
+	  for Index, Value in ipairs(Checks) do
+		
+	  end
+	end
+	DFSEntryPoint(FirstCheck)
+	return true
+  end
+  local function CheckInventory()
+	local InventorySpace = 0
+	local MaximumInventorySpace = 960 -- 15*64 because the 16th slot is reserved for torches.
+	for Index = 1, 16, 1 do
+	  local Number = Robot.space(Index)
+	  InventorySpace = MaximumInventorySpace - (Number + InventorySpace)
+	end
+	io.write("// ", Result[1], "\n")
+  end
+  local function MineForward()
+	Robot.swing()
 	Robot.forward()
-	TorchCounter = TorchCounter + 1
 	-- Check for ores
 	Robot.swingDown()
 	Robot.down()
-	-- Check for Ores
+	-- Check for ores
 	Robot.up()
-	if TorchCounter == 13 then
+	if TorchCounter = 13 then
 	  Robot.select(16)
 	  Robot.placeDown()
 	  TorchCounter = 0
 	end
-	-- Check to see if the inventory is full.
+  end
+  while not Condition do
+	
+	
+	Condition = true
   end
   return true
 end
