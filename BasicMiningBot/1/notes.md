@@ -59,9 +59,10 @@ I can use a built-in Robot API function as seen underneath
 ```lua
 local Robot = require("robot")
 local WholeCapacity = 0
+local MaximumCapacity = 1024
 for InventorySlot = 1, 16, 1 do
   local Number = Robot.space(InventorySlot)
-  WholeCapacity = WholeCapacity+Number
+  WholeCapacity = MaximumCapacity-(WholeCapacity+Number)
 end
 print(WholeCapacity)
 ```
