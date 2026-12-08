@@ -2,7 +2,7 @@
 These are the mid-development notes I will leave for myself. I decided to make it public because someone else might find it 
 useful that it's here to begin with.\
 \
-Firstly, it seems like the Geolyzer (the key upgrade in this bot's utility) is capable of using the function 
+Firstly, it seems like the Geolyzer (the key upgrade in this bot's utility) is capable of using the function.
 ```Lua
 local Component = require("component")
 local Sides = require("sides")
@@ -55,7 +55,7 @@ will come back to refill. If I make it so the charging station is the same as th
 single do-it-all coordinate as data. This in of itself will save a little bit of memory so that it can be used for other 
 things. Now I am starting to formulate something tangible to work with.\
 \
-I can use a built-in Robot API function as seen underneath
+I can use a built-in Robot API function as seen underneath.
 ```lua
 local Robot = require("robot")
 local WholeCapacity = 0
@@ -68,4 +68,41 @@ print(WholeCapacity)
 ```
 to print out how much space is being consumed by all of the stuff inside of the bot's inventory as a whole. This is done by 
 iterating over all of the slots inside of the bot and checking how much space each slot has available by subtracting maximum 
-capacity by the capacity currently being consumed.
+capacity by the capacity currently being consumed.\
+\
+The main crux of a DFS algorithm goes something like this
+```lua
+function DFSEntryPoint(Graph, StartPoint)
+  local VisitedNodes = {}
+  local VisitOrder = {}
+  local function CheckNode(CurrentNode)
+	if VisitedNodes[CurrentNode] then
+	  return
+	end
+	VisitedNodes[CurrentNode] = true
+	table.insert(VisitOrder, CurrentNode)
+	for _, NewNode in ipairs(Graph[CurrentNode]) do
+	  CheckNode(NewNode)
+	end
+  end
+  CheckNode(StartPoint)
+  return VisitOrder
+end
+```
+What this code does it it first takes a point of entry and the graph of nodes in question. Then, it runs a function called 
+`CheckNode(...)` that then proceeds to first run a check to make sure it's not marking the same node twice, after which it 
+adds the current node to the `VisitedNodes{...}` table and then iterates over that same node in the `Graph` table object. 
+As you can probably tell, the graph is just the mapping of nodes that the DFS algorithm has been handed. This is something 
+extremely simple on the surface (because I fished it out of the internet and slightly changed things to my liking) but really 
+the main goal at this point is to make it such that the block coordinates are used as the keys for each of the node values. 
+They will be formatted as such
+```
+X: -40
+Y: 10   ->   "-40_10_917"
+Z: 917
+```
+These keys are guaranteed to always be valid. The proof is that every coordinate in minecraft takes exactly one single block 
+of space. This means that there can be no more than a single block in any given $${1*1*1}$$ space in the minecraft world. 
+Thus, there will never be a case where two blocks fight for the same key. This results in a perfect system for storing keys 
+that I can be certain will never overlap and are still perfectly readable given the confines of a three dimensional space 
+being represented in only a one-dimensional table. Well, then what am I waiting for? Let's get to work.
