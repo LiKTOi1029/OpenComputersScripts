@@ -31,7 +31,7 @@ working with here. There are only three items here.
 	harvestTool: "pickaxe",
 	properties:
 	{
-		variant: stone
+		variant: "stone"
 	}
 }
 ```
@@ -53,4 +53,18 @@ end
 This means that I can then use this information to check when torches have run out. This way, when torches run out the robot 
 will come back to refill. If I make it so the charging station is the same as the refilling station, I'll be able to have a 
 single do-it-all coordinate as data. This in of itself will save a little bit of memory so that it can be used for other 
-things. Now I am starting to formulate something tangible to work with.
+things. Now I am starting to formulate something tangible to work with.\
+\
+I can use a built-in Robot API function as seen underneath
+```lua
+local Robot = require("robot")
+local WholeCapacity = 0
+for InventorySlot = 1, 16, 1 do
+  local Number = Robot.space(InventorySlot)
+  WholeCapacity = WholeCapacity+Number
+end
+print(WholeCapacity)
+```
+to print out how much space is being consumed by all of the stuff inside of the bot's inventory as a whole. This is done by 
+iterating over all of the slots inside of the bot and checking how much space each slot has available by subtracting maximum 
+capacity by the capacity currently being consumed.
