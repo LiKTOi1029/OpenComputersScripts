@@ -102,7 +102,7 @@ Y: 10   ->   "-40_10_917"
 Z: 917
 ```
 These keys are guaranteed to always be valid. The proof is that every coordinate in minecraft takes exactly one single block 
-of space. This means that there can be no more than a single block in any given $${1*1*1}$$ space in the minecraft world. 
+of space. This means that there can be no more than a single block in any given $$1*1*1$$ space in the minecraft world. 
 Thus, there will never be a case where two blocks fight for the same key. This results in a perfect system for storing keys 
 that I can be certain will never overlap and are still perfectly readable given the confines of a three dimensional space 
 being represented in only a one-dimensional table. There is however one slight complication.\
